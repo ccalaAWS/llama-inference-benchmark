@@ -2,7 +2,7 @@
 
 **How to scale Meta's most popular open model — with data.**
 
-Llama 3.1 8B is the most deployed open-source LLM (113M+ pulls on Ollama). This benchmark suite measures its inference performance across four deployment options at increasing concurrency, helping you choose the right path from prototype to production.
+Llama 3.1 8B is the most pulled model on Ollama (113M+ downloads). This benchmark suite measures its inference performance across four deployment options at increasing concurrency, helping you choose the right path from prototype to production.
 
 ![Time to First Token — How Fast Does the User See a Response?](results/charts/ttft_comparison.png)
 
@@ -241,6 +241,6 @@ MIT
 
 ---
 
-*We chose Llama 3.1 8B — the most deployed open model — because it's what people actually run. The concurrency behavior demonstrated here applies to any model; the architectural differences between serving options are model-agnostic.*
+*We chose Llama 3.1 8B — the most pulled model on Ollama — because it's what people actually run. The concurrency behavior demonstrated here applies to any model; the architectural differences between serving options are model-agnostic.*
 
 *Built with ❤️ for the open-source LLM community. Thanks to Meta for making Llama openly available.*
