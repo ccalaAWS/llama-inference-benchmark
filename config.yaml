@@ -1,0 +1,31 @@
+# Benchmark Configuration
+# Adjust these settings for your environment
+
+model:
+  name: "llama3.1:8b"
+  bedrock_model_id: "us.meta.llama3-1-8b-instruct-v1:0"
+  sagemaker_endpoint: "llama-benchmark-endpoint"
+  vllm_model: "meta-llama/Llama-3.1-8B-Instruct"
+
+endpoints:
+  ollama: "http://localhost:11434"  # Update with OllamaPrivateIp after CDK deploy
+  vllm: "http://localhost:8000"  # Update with VllmPrivateIp after CDK deploy
+  # bedrock and sagemaker use boto3 (region from AWS config)
+
+benchmark:
+  concurrency_levels: [1, 5, 10, 25, 50]
+  num_requests_per_level: 200
+  warmup_requests: 5
+  max_tokens: 256
+  timeout_seconds: 180
+  ignore_eos: true  # Ensures consistent output length across all providers (NVIDIA best practice)
+  # Multiple prompts of varying length to simulate real workloads
+  prompts:
+    - "What is a VPC?"  # Short (~50 output tokens)
+    - "Explain the key differences between microservices and monolithic architectures. Include pros, cons, and when to use each approach."  # Medium (~200 tokens)
+    - "Write a detailed technical guide on implementing a CI/CD pipeline for a containerized Python application deployed on Kubernetes. Cover testing strategies, rollback procedures, secrets management, and monitoring. Include specific tool recommendations."  # Long (~500 tokens)
+
+aws:
+  region: "us-east-1"
+  vllm_instance_type: "g6.2xlarge"
+  sagemaker_instance_type: "ml.g5.2xlarge"
